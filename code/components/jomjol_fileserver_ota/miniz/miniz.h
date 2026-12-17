@@ -1,6 +1,30 @@
 #ifndef MINIZ_EXPORT
 #define MINIZ_EXPORT
 #endif
+
+/* AI-on-the-edge-device: the ESP32-S3 ROM contains an older miniz, and its linker script
+   (esp32s3.rom.ld) assigns these symbols as hard ROM addresses, not as weak PROVIDE() like
+   on the ESP32. The linker then uses the ROM functions instead of this miniz 3.0.0, whose
+   tinfl_decompressor struct layout differs: the ROM tinfl_decompress corrupts the stack and
+   the ZIP OTA update panics while extracting. Rename our symbols so the ROM is never used. */
+#define mz_adler32                                 aiotedge_mz_adler32
+#define mz_crc32                                   aiotedge_mz_crc32
+#define mz_free                                    aiotedge_mz_free
+#define tdefl_compress                             aiotedge_tdefl_compress
+#define tdefl_compress_buffer                      aiotedge_tdefl_compress_buffer
+#define tdefl_compress_mem_to_heap                 aiotedge_tdefl_compress_mem_to_heap
+#define tdefl_compress_mem_to_mem                  aiotedge_tdefl_compress_mem_to_mem
+#define tdefl_compress_mem_to_output               aiotedge_tdefl_compress_mem_to_output
+#define tdefl_get_adler32                          aiotedge_tdefl_get_adler32
+#define tdefl_get_prev_return_status               aiotedge_tdefl_get_prev_return_status
+#define tdefl_init                                 aiotedge_tdefl_init
+#define tdefl_write_image_to_png_file_in_memory    aiotedge_tdefl_write_image_to_png_file_in_memory
+#define tdefl_write_image_to_png_file_in_memory_ex aiotedge_tdefl_write_image_to_png_file_in_memory_ex
+#define tinfl_decompress                           aiotedge_tinfl_decompress
+#define tinfl_decompress_mem_to_callback           aiotedge_tinfl_decompress_mem_to_callback
+#define tinfl_decompress_mem_to_heap               aiotedge_tinfl_decompress_mem_to_heap
+#define tinfl_decompress_mem_to_mem                aiotedge_tinfl_decompress_mem_to_mem
+
 /* miniz.c 3.0.0 - public domain deflate/inflate, zlib-subset, ZIP reading/writing/appending, PNG writing
    See "unlicense" statement at the end of this file.
    Rich Geldreich <richgel99@gmail.com>, last updated Oct. 13, 2013
