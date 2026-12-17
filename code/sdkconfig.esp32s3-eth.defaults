@@ -16,3 +16,7 @@ CONFIG_SPIRAM_SPEED_80M=y
 CONFIG_ETH_ENABLED=y
 CONFIG_ETH_USE_SPI_ETHERNET=y
 CONFIG_ETH_SPI_ETHERNET_W5500=y
+
+# Main task: CheckUpdate() (OTA at boot) needs more than the default 3584 bytes on the S3
+# (1 KB line buffer + SDMMC read/unlink path), else it panics and the OTA update is skipped.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192

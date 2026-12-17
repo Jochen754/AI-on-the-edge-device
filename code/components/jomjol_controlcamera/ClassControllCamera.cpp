@@ -1051,6 +1051,11 @@ void CCamera::LightOnOff(bool status)
 
 void CCamera::LEDOnOff(bool status)
 {
+    if (BLINK_GPIO == GPIO_NUM_NC) // Board without status LED
+    {
+        return;
+    }
+
     if (xHandle_task_StatusLED == NULL)
     {
         // Init the GPIO

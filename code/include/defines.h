@@ -351,7 +351,7 @@
     #define CAM_PIN_PCLK     GPIO_NUM_39
 
     //Statusled + ClassControllCamera
-    #define BLINK_GPIO GPIO_NUM_17              // No status LED on the board: optional external LED (active low)
+    #define BLINK_GPIO GPIO_NUM_NC              // No status LED on the board (IO17 is used for the WS2812B LED strip)
 
     //ClassControllCamera
     #define FLASH_GPIO GPIO_NUM_16              // No flash LED on the board: external LED (via transistor), PWM dimmable

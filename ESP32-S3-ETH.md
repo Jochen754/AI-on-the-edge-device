@@ -62,8 +62,9 @@ upload `remote-setup.zip`, reboot – done. There is no WLAN step.
 | Prometheus metric `*_rssi_dbm` | not available |
 | Parameter `RSSIThreshold` | hidden in the configuration page, no WLAN roaming |
 | Flash LED | none on the board: connect an LED (via transistor/MOSFET) to **GPIO16**, PWM dimmable via `LEDIntensity` |
-| Status LED | none on the board: optional LED on **GPIO17** (active low) |
-| GPIO extension | the IO1/IO3/IO4/IO12/IO13 offered in the web UI are used by camera, SD card and Ethernet on this board – do **not** enable them. The on-board WS2812 LED (GPIO21) can be configured manually in `config.ini` (`IO21 … external-flash-ws281x …`) |
+| Status LED | none (not available on this board) |
+| WS2812B LED strip | external LED strip as flash light on **GPIO17**: in the web UI enable `IO17` as *external flash light ws281x* (`config.ini`: `IO17 = external-flash-ws281x disabled 10 false false`), set `LEDType`, `LEDNumbers` and `LEDColor` (brightness via the color, `LEDIntensity` has no effect) |
+| GPIO extension | the IO1/IO3/IO4/IO12/IO13 offered in the web UI (all except IO17) are used by camera, SD card and Ethernet on this board – do **not** enable them. The on-board WS2812 LED (GPIO21) can be configured manually in `config.ini` (`IO21 … external-flash-ws281x …`) |
 
 ## Pin assignment (`BOARD_ESP32_S3_ETH`)
 
@@ -76,7 +77,8 @@ upload `remote-setup.zip`, reboot – done. There is no WLAN step.
 | Camera VSYNC / HREF / PCLK | 1 / 2 / 39 |
 | Camera enable (power down, high = off) | 8 |
 | Flash LED (external) | 16 |
-| Status LED (external, optional) | 17 |
+| WS2812B LED strip (external, optional) | 17 |
+| On-board WS2812 LED | 21 |
 
 ## Troubleshooting
 

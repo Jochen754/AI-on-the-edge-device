@@ -1946,6 +1946,78 @@
         </tr>
         <!------------- GPIO13 end ------------------>
 
+        <!------------- GPIO17 begin ------------------>
+        <tr class="GPIO_IO17 GPIO_item">
+            <td class="indent1">
+                <input type="checkbox" id="GPIO_IO17_enabled" value="1"  onclick = 'InvertEnableItem("GPIO", "IO17")' unchecked>
+                <label for=GPIO_IO17_enabled><span id="GPIO_IO17_text">GPIO17 Configuration</span></label>
+            </td>
+            <td>
+                <select id="GPIO_IO17_value1">
+                    <option value="input">input</option>
+                    <option value="input-pullup">input pullup</option>
+                    <option value="input-pulldown">input pulldown</option>
+                    <option value="output">output</option>
+                    <option value="external-flash-ws281x">external flash light ws281x controlled</option>
+                </select>
+            </td>
+            <td>$TOOLTIP_GPIO_IO17</td>
+        </tr>
+
+        <tr class="GPIO_IO17 GPIO_item">
+            <td class="indent2">
+                <span class="GPIO_IO17 GPIO_item">GPIO17 Use Interrupt</span>
+            </td>
+            <td>
+                <select id="GPIO_IO17_value2">
+                    <option value="disabled">disabled</option>
+                    <option value="rising-edge" disabled>rising edge</option>
+                    <option value="falling-edge" disabled>falling edge</option>
+                    <option value="rising-and-falling">rising and falling</option>
+                    <option value="low-level-trigger">low level trigger</option>
+                    <option value="high-level-trigger">high level trigger</option>
+                </select>	
+            </td>
+            <td></td>
+        </tr>
+
+        <tr class="GPIO_IO17 GPIO_item">
+            <td class="indent2">
+                <span class="GPIO_IO17 GPIO_item">GPIO17 PWM Duty Cycle Resolution</span>
+            </td>
+            <td>
+                <input required type="number" id="GPIO_IO17_value3" min="1" max="20"
+                    oninput="(!validity.rangeUnderflow||(value=1)) && (!validity.rangeOverflow||(value=20)) && 
+                        (!validity.stepMismatch||(value=parseInt(this.value)));"><span class="GPIO_IO17 GPIO_item">Bits</span>
+            </td>
+            <td></td>
+        </tr>
+
+        <tr class="GPIO_IO17 GPIO_item">
+            <td class="indent2">
+                <span class="GPIO_IO17 GPIO_item">GPIO17 Enable MQTT</span>
+            </td>
+            <td><input type="checkbox" id="GPIO_IO17_value4"></td>
+            <td></td>
+        </tr>
+
+        <tr class="GPIO_IO17 GPIO_item">
+            <td class="indent2">
+                <span class="GPIO_IO17 GPIO_item">GPIO17 Enable REST API</span>
+            </td>
+            <td><input type="checkbox" id="GPIO_IO17_value5"></td>
+            <td></td>
+        </tr>
+
+        <tr class="GPIO_IO17 GPIO_item">
+            <td class="indent2">
+                <span class="GPIO_IO17 GPIO_item">GPIO17 Name</span>
+            </td>
+            <td><input type="text" id="GPIO_IO17_value6"></td>
+            <td></td>
+        </tr>
+        <!------------- GPIO17 end ------------------>
+
         <!------------- Autotimer ------------------>
         <tr style="border-bottom: 2px solid lightgray;">
             <td colspan="3" style="padding-left: 0px; padding-bottom: 3px;"><h4>Auto Timer</h4></td>
@@ -2413,6 +2485,7 @@ function UpdateInput() {
     WriteParameter(param, category, "GPIO", "IO4", true);
     WriteParameter(param, category, "GPIO", "IO12", true);
     WriteParameter(param, category, "GPIO", "IO13", true);
+    WriteParameter(param, category, "GPIO", "IO17", true);
     WriteParameter(param, category, "GPIO", "LEDType", false);
     WriteParameter(param, category, "GPIO", "LEDNumbers", false);
     WriteParameter(param, category, "GPIO", "LEDColor", false);
@@ -2581,6 +2654,7 @@ function ReadParameterAll() {
     ReadParameter(param, "GPIO", "IO4", true);
     ReadParameter(param, "GPIO", "IO12", true);
     ReadParameter(param, "GPIO", "IO13", true);
+    ReadParameter(param, "GPIO", "IO17", true);
     ReadParameter(param, "GPIO", "LEDType", false);
     ReadParameter(param, "GPIO", "LEDNumbers", false);
     ReadParameter(param, "GPIO", "LEDColor", false);

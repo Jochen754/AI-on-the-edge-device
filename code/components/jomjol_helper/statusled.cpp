@@ -70,6 +70,9 @@ void StatusLED(StatusLedSource _eSource, int _iCode, bool _bInfinite)
 {
 	//ESP_LOGD(TAG, "StatusLED - start");
 
+	if (BLINK_GPIO == GPIO_NUM_NC)	// Board without status LED
+		return;
+
     if (_eSource == WLAN_CONN) {
 		StatusLEDData.iSourceBlinkCnt = WLAN_CONN;
 		StatusLEDData.iCodeBlinkCnt = _iCode;
@@ -146,6 +149,9 @@ void StatusLEDOff(void)
 {
 	if (xHandle_task_StatusLED)
 		vTaskDelete(xHandle_task_StatusLED); // Delete task for StatusLED to force stop of blinking
+
+	if (BLINK_GPIO == GPIO_NUM_NC)	// Board without status LED
+		return;
 	
 	gpio_pad_select_gpio(BLINK_GPIO); // Init the GPIO
 	gpio_set_direction(BLINK_GPIO, GPIO_MODE_OUTPUT); // Set the GPIO as a push/pull output
